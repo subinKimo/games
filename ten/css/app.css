@@ -1,0 +1,104 @@
+/* app.css - ink on paper. 1rem = 100px at 1920. Motion uses transform and opacity only.
+   No flashing: the fastest repeated change is the three-drawing line boil (small shape changes,
+   same colours). */
+html, body { margin: 0; height: 100%; background: #e9e8e4 url(../img/paper.webp); background-size: 4.8rem 4.8rem; color: #1b1c1f; overflow: hidden; -webkit-user-select: none; user-select: none; cursor: default; }
+#stage { position: absolute; left: calc(50% - 9.6rem); top: calc(50% - 5.4rem); width: 19.2rem; height: 10.8rem; overflow: hidden; }
+.screen, .overlay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+img { display: block; }
+.sp { position: absolute; display: block; pointer-events: none; }
+.fl { display: inline-block; vertical-align: middle; position: relative; }
+.f0, .f1, .f2 { position: absolute; left: 0; top: 0; opacity: 0; will-change: opacity; }
+.b0 .f0, .b1 .f1, .b2 .f2 { opacity: 1; }
+.c { position: absolute; white-space: nowrap; }
+.dg { display: inline-block; text-align: center; vertical-align: top; }
+.dg img { margin: 0 auto; }
+.lit-only { opacity: 0; }
+
+/* buttons, cards, numbers: a drawn frame that swaps, plus a small lift */
+.btn, .card, .num { position: absolute; display: block; transition: transform 0.12s; }
+.btn { width: 4.8rem; height: 1.3rem; }
+.card { width: 5.2rem; height: 5.6rem; }
+.num { width: 2.5rem; height: 2.5rem; }
+.btn .lit, .card .lit, .num .lit { opacity: 0; }
+.btn.on .lit, .card.on .lit, .num.on .lit { opacity: 1; }
+.btn.on .off, .card.on .off { opacity: 0; }
+.btn.on { transform: scale(1.06); }
+.card.on { transform: translateY(-0.14rem) scale(1.03); }
+.btns { transition: opacity 0.2s; }
+.btns.locked { opacity: 0.25; }
+.who { transition: opacity 0.15s; }
+.who.out { opacity: 0.12; }
+
+.overlay { display: none; z-index: 5; background: rgba(27, 28, 31, 0.6); }
+.overlay.open { display: block; }
+
+/* result */
+.res-one { opacity: 0; transform: scale(0.85); transform-origin: 5.8rem 4.4rem; transition: opacity 0.2s, transform 0.2s; }
+.res-one.show { opacity: 1; transform: none; }
+.row { position: absolute; left: 4.4rem; width: 11rem; height: 1.2rem; opacity: 0; transform: translateX(-0.3rem); transition: opacity 0.25s, transform 0.25s; }
+.row.show { opacity: 1; transform: none; }
+.row .c { top: 0.17rem; }
+.row .c1 { left: 0.6rem; } .row .c2 { left: 3.9rem; } .row .c3 { left: 7.3rem; }
+
+/* bomb */
+.man { position: absolute; left: 0; top: 0; z-index: 2; }
+.bomb { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 6.4rem 9.5rem; will-change: transform; }
+.fuse { visibility: hidden; }
+.tip { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform; }
+.s-bomb.lit .tip { opacity: 1; }
+.man .sp { opacity: 0; }
+.man.d0 .big, .man.d1 .med, .man.d2 .small { opacity: 1; }
+.man.d0 .big { animation: land 0.22s ease-out; }
+.man.d1 .med { animation: land 0.22s ease-out; }
+.w-pass { opacity: 0; }
+.s-bomb.lit .w-pass { opacity: 1; }
+.s-bomb.lit .w-light { opacity: 0; }
+.arrow { opacity: 0.2; }
+.s-bomb.lit .arrow { opacity: 1; }
+.okbox.dim { opacity: 0.22; }
+.hush .okbox, .hush .arrow, .boom .okbox, .boom .arrow, .hush .d1 .med, .hush .d2 .small, .boom .d1 .med, .boom .d2 .small { opacity: 0 !important; }
+.hush .bomb { transform: scale(1.09, 0.94); transition: transform 0.42s ease-in; }
+.boom .bomb, .boom .shade { visibility: hidden; }
+.boom .fuse { visibility: hidden !important; }
+.blast { visibility: hidden; }
+.boom .blast { visibility: visible; animation: thud 0.45s linear; }
+.boom .ink { animation: burst 0.22s cubic-bezier(0.1, 0.8, 0.3, 1) both; }
+.boom .word { animation: burst 0.25s 0.12s cubic-bezier(0.1, 0.8, 0.3, 1.3) both; }
+.smoke, .bit { opacity: 0; }
+.boom .smoke { animation: drift 1.9s ease-out both; }
+.sm1 { --x: -1.7rem; --y: -0.9rem; } .sm2 { --x: 1.7rem; --y: -1rem; } .sm3 { --x: 0.2rem; --y: -1.3rem; }
+.sm4 { --x: -1.3rem; --y: 0.2rem; } .sm5 { --x: 1.3rem; --y: 0.2rem; }
+.bit { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 6.4rem 6rem; }
+.boom .bit { animation: fly 1.7s linear both; }
+.boom .d0 .big { animation: thud 0.6s linear; }
+
+/* ten */
+.ten-num { position: absolute; left: 7.4rem; top: 2.1rem; width: 8.6rem; height: 3rem; }
+.place { position: absolute; top: 0; }
+.place .v { visibility: hidden; }
+.scr { opacity: 0; }
+.ten-num.hid .place { opacity: 0; }
+.ten-num.hid .scr { opacity: 1; }
+.ten-num.pop { animation: land 0.25s ease-out; }
+.told .ten-title { opacity: 0; }
+.told .ten-num { top: 2.45rem; }
+.told .ten-foot { animation: show 0.15s 1s both; }   /* OK is offered when it starts to work */
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+.mid { left: 9.6rem; transform: translateX(-50%); }
+.stamp { position: absolute; left: 0; top: 0; width: 100%; height: 10.8rem; transform-origin: 9.6rem 7.8rem; transform: rotate(-1.6deg); animation: stamp 0.2s 0.4s ease-in both; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-5deg) scale(1.7); } 40% { opacity: 1; } 75% { opacity: 1; transform: rotate(-1.6deg) scale(0.95); } to { opacity: 1; transform: rotate(-1.6deg); } }
+.chips { position: absolute; left: 0; top: 9rem; width: 100%; height: 1.2rem; }
+
+/* pick: plain cells until the object is chosen */
+.cells { position: absolute; left: 0; top: 5.7rem; width: 100%; text-align: center; white-space: nowrap; }
+.cell { display: inline-block; box-sizing: border-box; margin: 0 0.09rem; border: 0.07rem solid #1b1c1f; background: #d9d5c8; transition: transform 0.12s; }
+.cell.on { background: #f0c866; transform: translateY(-0.16rem) scale(1.08); }
+.cell.down { transform: scale(0.88); }
+.cell.gone { opacity: 0.22; }
+.cell.trap { background: #d9540f; transform: scale(1.25); }
+
+@keyframes land { from { transform: scale(0.7); } 70% { transform: scale(1.06); } to { transform: none; } }
+@keyframes burst { from { opacity: 0; transform: scale(0.25); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes thud { 0% { transform: none; } 15% { transform: translate(0.16rem, -0.14rem); } 35% { transform: translate(-0.14rem, 0.1rem); } 55% { transform: translate(0.08rem, 0.06rem); } 75% { transform: translate(-0.04rem, -0.03rem); } to { transform: none; } }
+@keyframes drift { 0% { opacity: 0; transform: scale(0.35); } 18% { opacity: 1; transform: translate(calc(var(--x) * 0.5), calc(var(--y) * 0.5)) scale(0.9); } 60% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.12); } }
+@keyframes fly { 0% { opacity: 1; transform: none; animation-timing-function: ease-out; } 45% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); animation-timing-function: ease-in; } 100% { opacity: 1; transform: translate(calc(var(--x) * 1.25), 7rem) rotate(calc(var(--r) * 2)); } }

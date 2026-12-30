@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>게임 모음</title>
+<meta name="theme-color" content="#ffd400">
+<meta property="og:title" content="게임 모음">
+<meta property="og:image" content="https://subinkimo.github.io/games/icons/cat.png">
+<link rel="icon" href="icons/cat.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#ffd400;color:#111;font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+main{display:grid;grid-template-columns:repeat(4,1fr)}
+header{padding:clamp(18px,2.4vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+h1{font:400 clamp(56px,9.2vw,190px)/.95 "Black Han Sans","Malgun Gothic",sans-serif;letter-spacing:-.02em}
+a{position:relative;display:flex;flex-direction:column;background:var(--b);color:var(--t);text-decoration:none;padding-bottom:clamp(18px,1.8vw,30px);outline-offset:-6px}
+a img{display:block;width:100%;height:auto}
+.n{font:400 clamp(21px,1.95vw,36px)/1.1 "Black Han Sans","Malgun Gothic",sans-serif;padding:0 clamp(16px,1.6vw,28px)}
+.m{position:absolute;top:14px;left:14px;background:#111;color:#fff;font-size:13px;font-weight:700;line-height:1;padding:7px 9px}
+a:focus-visible{outline:5px solid #ffd400}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){a:hover img{animation:no .5s steps(2) infinite}@keyframes no{0%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}}
+a{overflow:hidden}
+@media(max-width:1000px){main{grid-template-columns:repeat(3,1fr)}h1{font-size:12vw}}
+@media(max-width:640px){main{grid-template-columns:repeat(2,1fr)}h1{font-size:19vw}header{padding:18px 16px}.n{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>게임 모음</h1></header>
+<a href="../fat-cat/" style="--b:#3d6fc4;--t:#fff"><img src="icons/cat.png" alt="" width="400" height="400"><span class="n">WASN'T ME</span></a>
+<a href="mustache/" style="--b:#ff2a93;--t:#111"><img src="icons/mustache.png" alt="" width="400" height="400"><span class="n">NICE MUSTACHE</span></a>
+<a href="pigeon/" style="--b:#e9d9a8;--t:#111"><img src="icons/pigeon.png" alt="" width="400" height="400"><span class="n">THAT'S NOT RAIN</span></a>
+<a href="vacuum/" style="--b:#e5462a;--t:#111"><img src="icons/vacuum.png" alt="" width="400" height="400"><span class="n">DUST YOURSELF</span></a>
+<a href="ten/" style="--b:#e9e8e4;--t:#111"><img src="icons/ten.png" alt="" width="400" height="400"><span class="n">EXACTLY 10</span><span class="m">2~6명</span></a>
+<a href="teeth/" style="--b:#eda23a;--t:#111"><img src="icons/teeth.png" alt="" width="400" height="400"><span class="n">내 틀니 어디 있어?</span><span class="m">만드는 중</span></a>
+<a href="mosquito/" style="--b:#14171a;--t:#fff"><img src="icons/mosquito.png" alt="" width="400" height="400"><span class="n">SORRY, HONEY</span></a>
+<a href="penguin/" style="--b:#b9d5e2;--t:#111"><img src="icons/penguin.png" alt="" width="400" height="400"><span class="n">ONE MORE FITS</span></a>
+<a href="boo/" style="--b:#da3b26;--t:#fff"><img src="icons/boo.png" alt="" width="400" height="400"><span class="n">I SAID BOO.</span></a>
+<a href="sock/" style="--b:#f6ecd6;--t:#111"><img src="icons/sock.png" alt="" width="400" height="400"><span class="n">YOU HAD TWO</span></a>
+<a href="bomb/" style="--b:#e9e8e4;--t:#111"><img src="icons/bomb.png" alt="" width="400" height="400"><span class="n">BOMB REMOTE</span><span class="m">2~6명</span></a>
+</main>
+</body>
+</html>

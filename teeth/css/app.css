@@ -1,0 +1,28 @@
+html,body{margin:0;height:100%;background:#080402;overflow:hidden}body{position:fixed;left:0;top:0;width:100%}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;color:#ffe5a4;font-family:"LG Smart UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-weight:700}
+#stage div,#stage img{position:absolute}
+#stage .part{left:0;top:0;width:0;height:0;will-change:transform}
+.scr{left:0;top:0;width:1920px;height:1080px}
+.full{left:0;top:0;width:1920px;height:1080px}
+.off{opacity:0;visibility:hidden}
+.band{left:80px;width:1760px;top:26px;height:102px;line-height:102px;text-align:center;font-size:66px;white-space:nowrap}
+.low,.cta,.hint{z-index:5}
+.low{left:90px;width:1430px;top:956px;height:92px;line-height:92px;font-size:38px;white-space:nowrap}
+.cta{right:90px;top:956px;height:92px;line-height:92px;font-size:38px;text-align:right;white-space:nowrap}
+#stage .ok{position:relative;display:inline-block;background:#ffe5a4;color:#1d0c04;border-radius:10px;padding:0 20px;line-height:60px;margin-right:16px;font-size:32px;vertical-align:middle;top:-3px}
+#stage .ok img{position:relative;width:44px;height:44px;vertical-align:middle}
+.hint{left:0;width:1920px;top:962px;height:84px;line-height:84px;text-align:center;font-size:40px;white-space:nowrap}
+.card{left:510px;top:290px;width:900px;height:420px;background:#1d0c04;border:3px solid #8a4a14;box-sizing:border-box;text-align:center}
+.card .h{left:0;width:894px;top:52px;font-size:76px;line-height:100px}
+.card .p{left:0;width:894px;top:168px;font-size:36px;line-height:50px;color:#f0b05a;font-weight:400}
+.btn{height:92px;line-height:92px;width:340px;text-align:center;font-size:40px;border:3px solid #8a4a14;box-sizing:border-box;color:#f0b05a;line-height:86px}
+.btn.on{background:#ffe5a4;color:#1d0c04;border-color:#ffe5a4}
+.dim{left:0;top:0;width:1920px;height:1080px;background:#0a0502;opacity:.6}
+.panel{left:1010px;top:214px;width:760px;height:640px;background:#1d0c04;border:3px solid #8a4a14;box-sizing:border-box}
+.strip{left:0;top:950px;width:1920px;height:130px;background:#1d0c04;opacity:.82}
+#stage .ok.stop{font-size:46px;line-height:76px;padding:0 44px;margin:0;top:0}
+.shout{left:706px;top:176px;width:576px;height:270px;text-align:center;color:#1d0c04;font-size:104px;line-height:128px;font-weight:800;white-space:nowrap;transform:rotate(-3deg);animation:shout .32s ease-out}
+html[lang=en] .shout{font-size:88px}
+@keyframes shout{from{transform:rotate(-7deg) scale(.6)}65%{transform:rotate(-1deg) scale(1.06)}to{transform:rotate(-3deg)}}
+.menu{left:1140px;top:956px;width:670px;height:92px;z-index:5}
+.label{left:0;width:1920px;top:44px;text-align:center;font-size:34px;line-height:48px;color:#f0b05a}
